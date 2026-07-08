@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grilled Cheese Diner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FFF6E4;
+    --butter: #F5C242;
+    --cheese: #E8961E;
+    --crust: #7A3E1D;
+    --char: #2B1B12;
+    --check-red: #C1440E;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  body{
+    background: var(--cream);
+    color: var(--char);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ---------- checkered strip ---------- */
+  .checker-strip{
+    height: 14px;
+    width: 100%;
+    background-image: linear-gradient(45deg, var(--char) 25%, transparent 25%, transparent 75%, var(--char) 75%, var(--char)),
+                       linear-gradient(45deg, var(--char) 25%, transparent 25%, transparent 75%, var(--char) 75%, var(--char));
+    background-size: 14px 14px;
+    background-position: 0 0, 7px 7px;
+    background-color: var(--cream);
+  }
+
+  /* ---------- header / hero ---------- */
+  header{
+    position: relative;
+    text-align: center;
+    padding: 70px 20px 60px;
+    background: radial-gradient(ellipse at top, #FFDE8A 0%, var(--butter) 55%, var(--cheese) 100%);
+    overflow: hidden;
+  }
+
+  .grill-lines{
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(43,27,18,0.06) 0px,
+      rgba(43,27,18,0.06) 3px,
+      transparent 3px,
+      transparent 34px
+    );
+    pointer-events: none;
+  }
+
+  h1.diner-name{
+    position: relative;
+    font-family: 'Bungee', cursive;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    color: var(--char);
+    text-shadow: 3px 3px 0 var(--cream), 6px 6px 0 rgba(43,27,18,0.15);
+    letter-spacing: 2px;
+  }
+
+  .tagline{
+    position: relative;
+    margin-top: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--crust);
+  }
+
+  /* melty cheese drip divider */
+  .drip{
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: -2px;
+  }
+
+  /* ---------- intro paragraph ---------- */
+  .intro{
+    max-width: 680px;
+    margin: 50px auto;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .intro .eyebrow{
+    font-family: 'Space Mono', monospace;
+    color: var(--check-red);
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .intro h2{
+    font-family: 'Bungee', cursive;
+    font-size: 1.7rem;
+    color: var(--crust);
+    margin-bottom: 18px;
+  }
+
+  .intro p{
+    font-size: 1.05rem;
+    color: #4a3225;
+  }
+
+  /* ---------- menu ---------- */
+  .menu-section{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 20px 24px 60px;
+  }
+
+  .menu-section > h2{
+    font-family: 'Bungee', cursive;
+    text-align: center;
+    font-size: 2rem;
+    color: var(--char);
+    margin-bottom: 8px;
+  }
+
+  .menu-section > .sub{
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--crust);
+    margin-bottom: 36px;
+    letter-spacing: 1px;
+  }
+
+  .menu-group{
+    margin-bottom: 34px;
+  }
+
+  .menu-group h3{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--check-red);
+    border-bottom: 3px dashed var(--butter);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .menu-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dotted #d8c6a8;
+  }
+
+  .menu-item:last-child{ border-bottom: none; }
+
+  .menu-item .name{
+    font-weight: 600;
+    color: var(--char);
+  }
+
+  .menu-item .desc{
+    display: block;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: #7a6a56;
+    margin-top: 3px;
+  }
+
+  .menu-item .price{
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    color: var(--crust);
+    white-space: nowrap;
+  }
+
+  /* ---------- order button ---------- */
+  .order-wrap{
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  .order-btn{
+    font-family: 'Bungee', cursive;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+    color: var(--cream);
+    background: var(--check-red);
+    border: none;
+    padding: 18px 44px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #8a2f09;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .order-btn:hover{
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #8a2f09;
+  }
+
+  .order-btn:active{
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #8a2f09;
+  }
+
+  .order-note{
+    margin-top: 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: #7a6a56;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    text-align: center;
+    padding: 28px 20px 36px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--cream);
+    background: var(--char);
+  }
+
+  @media (max-width: 480px){
+    .menu-item{ flex-direction: column; align-items: flex-start; }
+    .menu-item .price{ margin-top: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .order-btn{ transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="grill-lines" aria-hidden="true"></div>
+  <h1 class="diner-name">Grilled Cheese Diner</h1>
+  <span class="tagline">Butter &middot; Bread &middot; Melted Cheese</span>
+</header>
+
+<svg class="drip" viewBox="0 0 1200 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M0,0 L1200,0 L1200,10
+           C1150,10 1150,30 1110,30
+           C1070,30 1070,8 1030,8
+           C990,8 990,38 950,38
+           C910,38 910,14 870,14
+           C830,14 830,32 790,32
+           C750,32 750,6 710,6
+           C670,6 670,28 630,28
+           C590,28 590,16 550,16
+           C510,16 510,34 470,34
+           C430,34 430,10 390,10
+           C350,10 350,30 310,30
+           C270,30 270,12 230,12
+           C190,12 190,26 150,26
+           C110,26 110,4 70,4
+           C40,4 20,12 0,10 Z" fill="#F5C242"/>
+</svg>
+
+<section class="intro">
+  <span class="eyebrow">Why stop by</span>
+  <h2>Small diner. Big melt.</h2>
+  <p>We're a family-run counter that grills every sandwich to order, on thick-cut bread with real butter and cheese that pulls a good three inches before it snaps. No freezers, no shortcuts &mdash; just a hot griddle, honest ingredients, and a menu we're proud to put our name on. Come hungry, leave happy.</p>
+</section>
+
+<section class="menu-section">
+  <h2>The Menu</h2>
+  <p class="sub">served hot off the griddle</p>
+
+  <div class="menu-group">
+    <h3>Grilled Cheese</h3>
+    <div class="menu-item">
+      <div>
+        <span class="name">The Classic</span>
+        <span class="desc">Sharp cheddar, sourdough, salted butter</span>
+      </div>
+      <span class="price">$6.50</span>
+    </div>
+    <div class="menu-item">
+      <div>
+        <span class="name">Three Cheese Melt</span>
+        <span class="desc">Cheddar, mozzarella, gouda on white bread</span>
+      </div>
+      <span class="price">$7.75</span>
+    </div>
+    <div class="menu-item">
+      <div>
+        <span class="name">Tomato &amp; Basil</span>
+        <span class="desc">Mozzarella, fresh tomato, basil, garlic butter</span>
+      </div>
+      <span class="price">$8.25</span>
+    </div>
+    <div class="menu-item">
+      <div>
+        <span class="name">Bacon Jam Melt</span>
+        <span class="desc">Cheddar, smoky bacon jam, rye bread</span>
+      </div>
+      <span class="price">$9.00</span>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h3>Sides</h3>
+    <div class="menu-item">
+      <div><span class="name">Hand-Cut Fries</span></div>
+      <span class="price">$3.75</span>
+    </div>
+    <div class="menu-item">
+      <div><span class="name">Tomato Soup Cup</span></div>
+      <span class="price">$3.50</span>
+    </div>
+    <div class="menu-item">
+      <div><span class="name">Side Salad</span></div>
+      <span class="price">$4.00</span>
+    </div>
+  </div>
+
+  <div class="menu-group">
+    <h3>Drinks</h3>
+    <div class="menu-item">
+      <div><span class="name">Fountain Soda</span></div>
+      <span class="price">$2.50</span>
+    </div>
+    <div class="menu-item">
+      <div><span class="name">Old-Fashioned Milkshake</span></div>
+      <span class="price">$5.50</span>
+    </div>
+  </div>
+
+  <div class="order-wrap">
+    <button class="order-btn" onclick="alert('Online ordering coming soon! Give us a call to place your order.')">Order Online</button>
+    <p class="order-note">Pickup &amp; delivery available</p>
+  </div>
+</section>
+
+<div class="checker-strip" aria-hidden="true"></div>
+
+<footer>
+  &copy; 2026 Grilled Cheese Diner &middot; Made fresh, served warm
+</footer>
+
+</body>
+</html>
